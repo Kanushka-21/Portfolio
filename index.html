@@ -2164,9 +2164,164 @@
               box-shadow: 0 0 4px rgba(0, 255, 136, 0.4);
           }
       }
+
+      /* ── Custom Scrollbar ── */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #0a0a0a; }
+      ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--primary), var(--accent)); border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+      /* ── Custom Cursor ── */
+      * { cursor: none !important; }
+      #cursor-dot {
+        position: fixed; top:0; left:0; width:8px; height:8px;
+        background: var(--primary); border-radius:50%;
+        pointer-events:none; z-index:99999;
+        transform: translate(-50%,-50%);
+        transition: background 0.2s, transform 0.1s;
+        box-shadow: 0 0 12px var(--primary), 0 0 24px rgba(0,255,136,0.4);
+        mix-blend-mode: screen;
+      }
+      #cursor-ring {
+        position: fixed; top:0; left:0; width:38px; height:38px;
+        border: 1.5px solid rgba(0,255,136,0.55); border-radius:50%;
+        pointer-events:none; z-index:99998;
+        transform: translate(-50%,-50%);
+        transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, transform 0.08s linear;
+      }
+      #cursor-ring.hovered {
+        width:58px; height:58px;
+        border-color: var(--accent);
+        background: rgba(255,0,110,0.06);
+      }
+
+      /* ── Noise Overlay ── */
+      #noise-overlay {
+        position: fixed; top:0; left:0; width:100%; height:100%;
+        pointer-events:none; z-index:2;
+        opacity:0.025;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/feTurbulence%3E%3CrectWidth='100%25' height='100%25' filter='url(%23n)'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* ── Hero Canvas ── */
+      #hero-canvas {
+        position:fixed; top:0; left:0; width:100%; height:100%;
+        pointer-events:none; z-index:0; opacity:0.55;
+      }
+
+      /* ── Glitch Title ── */
+      .hero-title { position:relative; }
+      .hero-title span:first-child {
+        display:inline-block;
+        animation: glitch-main 8s infinite;
+      }
+      @keyframes glitch-main {
+        0%,90%,100% { transform:none; text-shadow:none; }
+        91% { transform:skewX(-1deg) translateX(-3px); text-shadow: 3px 0 var(--accent), -3px 0 var(--cyan); }
+        92% { transform:skewX(1deg) translateX(2px); text-shadow: -2px 0 var(--primary); }
+        93% { transform:none; text-shadow:none; }
+        94% { transform:skewX(-0.5deg); text-shadow: 2px 0 var(--accent), -2px 0 var(--cyan); }
+        95% { transform:none; text-shadow:none; }
+      }
+
+      /* ── 3D Tilt Cards ── */
+      .tilt-card { transform-style:preserve-3d; will-change:transform; }
+      .tilt-card .tilt-inner { transform:translateZ(18px); }
+
+      /* ── Floating Live Badge ── */
+      #live-badge {
+        position:fixed; bottom:80px; left:28px;
+        display:flex; align-items:center; gap:10px;
+        background:rgba(10,10,10,0.88);
+        border:1px solid rgba(0,255,136,0.25);
+        border-radius:40px;
+        padding:8px 16px;
+        font-family:'JetBrains Mono',monospace;
+        font-size:11px;
+        color:var(--text-dim);
+        z-index:500;
+        backdrop-filter:blur(16px);
+        box-shadow:0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(0,255,136,0.08);
+        animation: badgeFloat 4s ease-in-out infinite;
+        transition: all 0.3s;
+      }
+      #live-badge:hover { border-color:rgba(0,255,136,0.6); color:#fff; }
+      #live-badge .badge-dot {
+        width:8px; height:8px; border-radius:50%;
+        background:var(--primary);
+        box-shadow:0 0 10px var(--primary);
+        animation: pulse 2s infinite;
+        flex-shrink:0;
+      }
+      @keyframes badgeFloat {
+        0%,100% { transform:translateY(0); }
+        50% { transform:translateY(-6px); }
+      }
+
+      /* ── Skill card sparkle on hover ── */
+      .skill-card { position:relative; overflow:hidden; }
+      .skill-card::after {
+        content:'';
+        position:absolute; top:-50%; left:-50%;
+        width:200%; height:200%;
+        background: conic-gradient(from 0deg, transparent 0deg, rgba(0,255,136,0.15) 60deg, transparent 120deg);
+        opacity:0;
+        transition:opacity 0.4s;
+        animation: spinGlow 3s linear infinite;
+        pointer-events:none;
+      }
+      .skill-card:hover::after { opacity:1; }
+      @keyframes spinGlow {
+        from { transform:rotate(0deg); }
+        to { transform:rotate(360deg); }
+      }
+
+      /* ── Section separator glow line ── */
+      .glow-sep {
+        width:100%; height:1px;
+        background:linear-gradient(90deg, transparent, var(--primary), var(--cyan), var(--accent), transparent);
+        position:relative; z-index:1;
+        animation: sepGlow 4s ease-in-out infinite;
+      }
+      @keyframes sepGlow {
+        0%,100% { opacity:0.3; filter:blur(0px); }
+        50% { opacity:1; filter:blur(1px); }
+      }
+
+      /* ── About card shimmer ── */
+      .about-card { position:relative; overflow:hidden; }
+      .about-card::after {
+        content:'';
+        position:absolute; top:0; left:-100%;
+        width:60%; height:100%;
+        background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
+        transition:left 0.6s ease;
+        pointer-events:none;
+      }
+      .about-card:hover::after { left:150%; }
+
+      /* ── Project card mouse-glow ── */
+      .project-card {
+        --mx:50%; --my:50%;
+        background:
+          radial-gradient(circle at var(--mx) var(--my), rgba(0,255,136,0.04) 0%, transparent 60%),
+          var(--card-bg);
+      }
     </style>
   </head>
   <body>
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <!-- Noise Overlay -->
+    <div id="noise-overlay"></div>
+    <!-- Hero Canvas -->
+    <canvas id="hero-canvas"></canvas>
+    <!-- Live Badge -->
+    <div id="live-badge">
+      <span class="badge-dot"></span>
+      <span id="badge-text">OPEN_TO_HIRE</span>
+    </div>
     <div class="bg-container">
       <div class="dot-grid"></div>
       <div class="curve-lines">
@@ -3234,6 +3389,183 @@
 
       window.addEventListener("scroll", animateTimelineLine);
       window.addEventListener("load", animateTimelineLine);
+
+      /* ═══════════════════════════════════════
+         INTERACTIVE ENHANCEMENTS
+      ═══════════════════════════════════════ */
+
+      // ── Custom Magnetic Cursor ──
+      const dot  = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      let mx=0, my=0, rx=0, ry=0;
+      document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+      (function animCursor(){
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        dot.style.left  = mx + 'px';
+        dot.style.top   = my + 'px';
+        ring.style.left = rx + 'px';
+        ring.style.top  = ry + 'px';
+        requestAnimationFrame(animCursor);
+      })();
+      document.querySelectorAll('a,button,.skill-card,.project-card,.about-card,.btn').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.classList.add('hovered'); dot.style.transform='translate(-50%,-50%) scale(1.8)'; });
+        el.addEventListener('mouseleave', () => { ring.classList.remove('hovered'); dot.style.transform='translate(-50%,-50%) scale(1)'; });
+      });
+
+      // ── Particle Canvas ──
+      (function(){
+        const canvas = document.getElementById('hero-canvas');
+        const ctx    = canvas.getContext('2d');
+        let W, H, particles=[];
+        function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+        const COLORS=['#00ff88','#00d9ff','#b344ff','#ff006e'];
+        function Particle(){
+          this.x=Math.random()*W; this.y=Math.random()*H;
+          this.vx=(Math.random()-0.5)*0.35; this.vy=(Math.random()-0.5)*0.35;
+          this.r=Math.random()*1.4+0.4;
+          this.c=COLORS[Math.floor(Math.random()*COLORS.length)];
+          this.a=Math.random()*0.6+0.2;
+        }
+        for(let i=0;i<120;i++) particles.push(new Particle());
+        let mouseX=W/2, mouseY=H/2;
+        document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+        function drawParticles(){
+          ctx.clearRect(0,0,W,H);
+          particles.forEach(p=>{
+            // subtle mouse repulsion
+            const dx=p.x-mouseX, dy=p.y-mouseY, dist=Math.sqrt(dx*dx+dy*dy);
+            if(dist<120){ p.vx+=dx/dist*0.04; p.vy+=dy/dist*0.04; }
+            p.x+=p.vx; p.y+=p.vy;
+            p.vx*=0.99; p.vy*=0.99;
+            if(p.x<0||p.x>W) p.vx*=-1;
+            if(p.y<0||p.y>H) p.vy*=-1;
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            ctx.fillStyle=p.c; ctx.globalAlpha=p.a;
+            ctx.fill();
+          });
+          // draw connecting lines
+          ctx.globalAlpha=1;
+          for(let i=0;i<particles.length;i++){
+            for(let j=i+1;j<particles.length;j++){
+              const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+              const d=Math.sqrt(dx*dx+dy*dy);
+              if(d<90){
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x,particles[i].y);
+                ctx.lineTo(particles[j].x,particles[j].y);
+                ctx.strokeStyle='rgba(0,255,136,'+(0.12*(1-d/90))+')';
+                ctx.lineWidth=0.5;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+      })();
+
+      // ── 3D Tilt on Project Cards ──
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r=card.getBoundingClientRect();
+          const x=(e.clientX-r.left)/r.width-0.5;
+          const y=(e.clientY-r.top)/r.height-0.5;
+          card.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*10}deg) translateY(-8px) scale(1.02)`;
+          card.style.setProperty('--mx',(x+0.5)*100+'%');
+          card.style.setProperty('--my',(y+0.5)*100+'%');
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform='';
+        });
+      });
+
+      // ── 3D Tilt on Profile Card ──
+      const profCard = document.querySelector('.profile-card');
+      if(profCard){
+        profCard.addEventListener('mousemove', e => {
+          const r=profCard.getBoundingClientRect();
+          const x=(e.clientX-r.left)/r.width-0.5;
+          const y=(e.clientY-r.top)/r.height-0.5;
+          profCard.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-8px) scale(1.02)`;
+        });
+        profCard.addEventListener('mouseleave', () => { profCard.style.transform=''; });
+      }
+
+      // ── Live Badge Cycle ──
+      const badges=['OPEN_TO_HIRE','QA_READY','BUG_SLAYER','QUALITY++','TESTING...'];
+      let bi=0;
+      const badgeText=document.getElementById('badge-text');
+      setInterval(()=>{
+        bi=(bi+1)%badges.length;
+        if(badgeText){
+          badgeText.style.opacity='0';
+          setTimeout(()=>{ badgeText.textContent=badges[bi]; badgeText.style.opacity='1'; },250);
+        }
+      },2800);
+      if(badgeText) badgeText.style.transition='opacity 0.3s';
+
+      // ── Glowing Section Tags on Scroll ──
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if(e.isIntersecting){
+            e.target.classList.add('active');
+            const tag=e.target.querySelector('.section-tag');
+            if(tag){ tag.style.textShadow='0 0 20px rgba(0,255,136,0.5)'; }
+          }
+        });
+      },{threshold:0.15});
+      document.querySelectorAll('section').forEach(s=>observer.observe(s));
+
+      // ── Stat Counter Animation ──
+      function animateCount(el, target, suffix){
+        let start=0;
+        const dur=1800, step=16;
+        const inc=target/(dur/step);
+        const timer=setInterval(()=>{
+          start+=inc;
+          if(start>=target){ start=target; clearInterval(timer); }
+          el.textContent=Math.floor(start)+suffix;
+        },step);
+      }
+      const statObs=new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            statObs.unobserve(e.target);
+            const vals=e.target.querySelectorAll('.stat-value');
+            vals.forEach(v=>{
+              const raw=v.textContent.trim();
+              const num=parseInt(raw); const suf=raw.replace(/[0-9]/g,'');
+              animateCount(v,num,suf);
+            });
+          }
+        });
+      },{threshold:0.4});
+      const statsFlow=document.querySelector('.stats-flow');
+      if(statsFlow) statObs.observe(statsFlow);
+
+      // ── Glow Sep after hero ──
+      (function(){
+        const sep=document.createElement('div');
+        sep.className='glow-sep';
+        const hero=document.getElementById('home');
+        if(hero && hero.nextSibling) hero.parentNode.insertBefore(sep, hero.nextSibling);
+      })();
+
+      // ── Keyboard easter egg: type 'qa' to pulse title ──
+      let typed='';
+      document.addEventListener('keypress',e=>{
+        if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+        typed+=e.key.toLowerCase();
+        if(typed.includes('qa')){
+          typed='';
+          const t=document.querySelector('.hero-title');
+          if(t){ t.style.textShadow='0 0 40px rgba(0,255,136,0.7), 0 0 80px rgba(0,255,136,0.3)'; setTimeout(()=>t.style.textShadow='',1200); }
+        }
+        if(typed.length>10) typed=typed.slice(-10);
+      });
     </script>
   </body>
 </html>
