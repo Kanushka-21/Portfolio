@@ -1480,6 +1480,208 @@
           width: 100%;
       }
 
+      /* LinkedIn Posts Section */
+      .posts-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+          margin-top: 40px;
+      }
+
+      .post-card {
+          background: var(--card-bg);
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          padding: 28px;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+      }
+
+      .post-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          border-radius: 14px;
+          padding: 1px;
+          background: linear-gradient(135deg, transparent, transparent);
+          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          -webkit-mask-composite: xor;
+          mask-composite: exclude;
+          opacity: 0;
+          transition: opacity 0.4s ease;
+      }
+
+      .post-card:hover::before {
+          background: linear-gradient(135deg, var(--cyan), var(--accent), var(--cyan));
+          opacity: 1;
+      }
+
+      .post-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 60px rgba(0, 217, 255, 0.15);
+          border-color: transparent;
+      }
+
+      .post-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 20px;
+      }
+
+      .post-icon {
+          width: 48px;
+          height: 48px;
+          background: rgba(0, 217, 255, 0.08);
+          border: 2px solid rgba(0, 217, 255, 0.2);
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          color: var(--cyan);
+          transition: all 0.3s ease;
+      }
+
+      .post-card:hover .post-icon {
+          background: rgba(0, 217, 255, 0.15);
+          border-color: var(--cyan);
+          color: var(--accent);
+          box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+          transform: scale(1.1);
+      }
+
+      .post-date {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px;
+          color: var(--text-muted);
+          background: rgba(0, 217, 255, 0.05);
+          border: 1px solid var(--border);
+          padding: 6px 12px;
+          border-radius: 4px;
+          letter-spacing: 0.5px;
+          transition: all 0.3s ease;
+      }
+
+      .post-card:hover .post-date {
+          background: rgba(0, 217, 255, 0.1);
+          border-color: var(--cyan);
+          color: var(--cyan);
+      }
+
+      .post-title {
+          font-size: 18px;
+          font-weight: 600;
+          margin-bottom: 12px;
+          color: #fff;
+          transition: color 0.3s ease;
+      }
+
+      .post-card:hover .post-title {
+          color: var(--cyan);
+          text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+      }
+
+      .post-desc {
+          color: var(--text-dim);
+          font-size: 14px;
+          line-height: 1.6;
+          margin-bottom: 20px;
+          flex-grow: 1;
+          transition: color 0.3s ease;
+      }
+
+      .post-card:hover .post-desc {
+          color: var(--text);
+      }
+
+      .post-meta {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+          padding-bottom: 16px;
+          border-bottom: 1px solid var(--border);
+          margin-bottom: 16px;
+          transition: border-color 0.3s ease;
+      }
+
+      .post-card:hover .post-meta {
+          border-color: rgba(0, 217, 255, 0.3);
+      }
+
+      .post-tag {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px;
+          color: var(--text-muted);
+          background: rgba(0, 217, 255, 0.05);
+          border: 1px solid var(--border);
+          padding: 5px 10px;
+          border-radius: 4px;
+          transition: all 0.3s ease;
+      }
+
+      .post-card:hover .post-tag {
+          background: rgba(0, 217, 255, 0.1);
+          border-color: rgba(0, 217, 255, 0.3);
+          color: var(--text-dim);
+      }
+
+      .post-link-wrap {
+          margin-top: 0;
+      }
+
+      .post-link {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          color: var(--cyan);
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          opacity: 0.7;
+          transition: all 0.3s ease;
+          position: relative;
+      }
+
+      .post-link::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: linear-gradient(90deg, var(--cyan), var(--accent));
+          transition: width 0.3s ease;
+      }
+
+      .post-link:hover {
+          opacity: 1;
+      }
+
+      .post-link:hover::after {
+          width: 100%;
+      }
+
+      /* Responsive Posts Grid */
+      @media (max-width: 1100px) {
+          .posts-grid {
+              grid-template-columns: repeat(2, 1fr);
+          }
+      }
+
+      @media (max-width: 768px) {
+          .posts-grid {
+              grid-template-columns: 1fr;
+          }
+      }
+
       /* Timeline */
       .timeline-section {
           padding: 100px 0;
@@ -2579,7 +2781,7 @@
               <strong
                 >BSc (Hons) Industrial Information Technology</strong
               ><br />
-              2021 – 2025 · <span class="hl">Sri Lanka</span>
+              2022 – 2026 · <span class="hl">Sri Lanka</span>
             </p>
           </div>
         </div>
@@ -3026,6 +3228,102 @@
             class="btn btn-secondary"
             ><i class="fab fa-github"></i> View All Projects</a
           >
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKEDIN POSTS SECTION -->
+    <section id="posts">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span>Featured</span> <span>LinkedIn</span> <span>Posts</span>
+          </h2>
+          <p class="section-desc">
+            Insights, projects, and innovations shared on LinkedIn.
+          </p>
+        </div>
+
+        <div class="posts-grid">
+          <!-- Post 1 -->
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-icon">
+                <i class="fab fa-linkedin"></i>
+              </div>
+              <span class="post-date">Featured Post</span>
+            </div>
+            <h3 class="post-title">GemNet Working Demonstration</h3>
+            <p class="post-desc">
+              Showcasing GemNet's digital marketplace with machine learning integration. A comprehensive demonstration of the platform's capabilities and features.
+            </p>
+            <div class="post-meta">
+              <span class="post-tag">Digital Marketplace</span>
+              <span class="post-tag">ML Integration</span>
+            </div>
+            <div class="post-link-wrap">
+              <a
+                href="https://www.linkedin.com/posts/kanushka-witharamage-5995362b8_gemnet-digitalmarketplace-machinelearning-activity-7391702728059539456-q9Nr"
+                target="_blank"
+                class="post-link"
+                ><i class="fab fa-linkedin"></i> View on LinkedIn</a
+              >
+            </div>
+          </div>
+
+          <!-- Post 2 -->
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-icon">
+                <i class="fab fa-linkedin"></i>
+              </div>
+              <span class="post-date">Featured Post</span>
+            </div>
+            <h3 class="post-title">AR MENU – Augmented Reality Dining Experience</h3>
+            <p class="post-desc">
+              Proudly developed for UWUExpo 2025 at Uva Wellassa University. An innovative mobile app that revolutionizes the dining experience using AR technology. Customers can scan QR codes, explore menus digitally, and view 3D food models with gesture controls and nutritional details.
+            </p>
+            <div class="post-meta">
+              <span class="post-tag">AR Technology</span>
+              <span class="post-tag">Mobile App</span>
+              <span class="post-tag">Innovation</span>
+            </div>
+            <div class="post-link-wrap">
+              <a
+                href="https://www.linkedin.com/posts/kanushka-witharamage-5995362b8_armenu-seebeforeyoueat-uwuexpo2025-activity-7354755479127900163-Kr4"
+                target="_blank"
+                class="post-link"
+                ><i class="fab fa-linkedin"></i> View on LinkedIn</a
+              >
+            </div>
+          </div>
+
+          <!-- Post 3 -->
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-icon">
+                <i class="fab fa-linkedin"></i>
+              </div>
+              <span class="post-date">Featured Post</span>
+            </div>
+            <h3 class="post-title">E-Commerce Platform – StyleHub</h3>
+            <p class="post-desc">
+              A mini-project developed as part of the Rapid Application Development course. Features include category-based browsing, secure checkout, and comprehensive admin management. Built with HTML5, CSS3, Bootstrap, JavaScript, JSP, and MySQL.
+            </p>
+            <div class="post-meta">
+              <span class="post-tag">E-Commerce</span>
+              <span class="post-tag">Full Stack</span>
+              <span class="post-tag">RAD</span>
+            </div>
+            <div class="post-link-wrap">
+              <a
+                href="https://www.linkedin.com/posts/kanushka-witharamage-5995362b8_ecommerceplatform-stylehub-jsp-activity-7277299142350012416-OdXS"
+                target="_blank"
+                class="post-link"
+                ><i class="fab fa-linkedin"></i> View on LinkedIn</a
+              >
+            </div>
+          </div>
         </div>
       </div>
     </section>
